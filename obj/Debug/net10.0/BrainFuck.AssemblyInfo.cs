@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BrainFuck")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59223c659112ee890873e6d9e8ba26654149d1d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("BrainFuck")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BrainFuck")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

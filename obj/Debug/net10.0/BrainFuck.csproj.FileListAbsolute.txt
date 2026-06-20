@@ -12,3 +12,4 @@
 /home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.pdb
 /home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.genruntimeconfig.cache
 /home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/ref/BrainFuck.dll
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.sourcelink.json

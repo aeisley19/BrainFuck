@@ -9,8 +9,20 @@ class TokenScanner
         this.source = source;
     }
 
-    private void ScanToken(char lexeme)
+    public List<Token> ScanTokens()
     {
+        foreach(char c in source)
+        {
+            ScanToken();
+        }
+
+        return tokens;
+    }
+
+    private void ScanToken()
+    {
+        char lexeme = GetNextChar();
+        
         switch(lexeme)
         {
             case '>':
@@ -40,10 +52,14 @@ class TokenScanner
         }
     }
 
+    private char GetNextChar()
+    {
+        return source[current++];
+    }
+
     private void AddToken(TokenTypes type, char lexeme)
     {
-        tokens.Add(new Token(type, lexeme)); 
-        //Token;   
+        tokens.Add(new Token(type, lexeme));   
     }
 
 
