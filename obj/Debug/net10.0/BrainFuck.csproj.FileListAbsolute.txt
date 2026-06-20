@@ -1,0 +1,14 @@
+/home/alex/Documents/projects/BrainFuck/bin/Debug/net10.0/BrainFuck
+/home/alex/Documents/projects/BrainFuck/bin/Debug/net10.0/BrainFuck.deps.json
+/home/alex/Documents/projects/BrainFuck/bin/Debug/net10.0/BrainFuck.runtimeconfig.json
+/home/alex/Documents/projects/BrainFuck/bin/Debug/net10.0/BrainFuck.dll
+/home/alex/Documents/projects/BrainFuck/bin/Debug/net10.0/BrainFuck.pdb
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.GeneratedMSBuildEditorConfig.editorconfig
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.AssemblyInfoInputs.cache
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.AssemblyInfo.cs
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.csproj.CoreCompileInputs.cache
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.dll
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/refint/BrainFuck.dll
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.pdb
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/BrainFuck.genruntimeconfig.cache
+/home/alex/Documents/projects/BrainFuck/obj/Debug/net10.0/ref/BrainFuck.dll
