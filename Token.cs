@@ -7,24 +7,28 @@ public enum TokenTypes
     OUTPUT,
     INPUT,
     OPENBRACKETS,
-    CLOSEBRACKETS
-
+    CLOSEBRACKETS,
+    EOF
 }
 
 class Token
 {
-    TokenTypes type;
-    char lexeme;
-    int line;
+    private TokenTypes type;
+    private char? lexeme;
 
-    public Token(TokenTypes type, char lexeme)
+    public Token(TokenTypes type, char? lexeme)
     {
         this.type = type;    
         this.lexeme = lexeme;
     }
 
+    public char? GetLexeme()
+    {
+        return lexeme;    
+    }
+
     public override string ToString()
     {
-        return line + " " + lexeme;
+        return type + " " + lexeme;
     }
 }

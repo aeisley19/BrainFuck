@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 class TokenScanner
 {
     private string source;
@@ -16,13 +18,14 @@ class TokenScanner
             ScanToken();
         }
 
+        AddToken(TokenTypes.EOF, null);
         return tokens;
     }
 
     private void ScanToken()
     {
         char lexeme = GetNextChar();
-        
+
         switch(lexeme)
         {
             case '>':
@@ -57,7 +60,7 @@ class TokenScanner
         return source[current++];
     }
 
-    private void AddToken(TokenTypes type, char lexeme)
+    private void AddToken(TokenTypes type, char? lexeme)
     {
         tokens.Add(new Token(type, lexeme));   
     }
