@@ -65,5 +65,9 @@ class TokenScanner
         tokens.Add(new Token(type, lexeme));   
     }
 
+    public List<Token> GetTokens()
+    {
+        return tokens;
+    }
 
 }

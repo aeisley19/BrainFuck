@@ -2,15 +2,9 @@
 {
     public static void Main(string[] args)
     {
-       // Token t = new Token(TokenTypes.SHIFTRIGHT, '*');
-        
-        //Console.WriteLine("Hello world " + t.ToString());
+        TokenScanner scanner = new TokenScanner("++-,.[<<>>+-]>>");
 
-        TokenScanner scanner = new TokenScanner("+++---...<<<>      abcdefgh>>");
-
-        foreach(Token token in scanner.ScanTokens())
-        {
-            Console.WriteLine(token.ToString());
-        }
+        Parser p = new Parser(scanner.ScanTokens());
+        p.Parse();
     }
 }

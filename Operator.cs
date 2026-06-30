@@ -1,7 +1,0 @@
-class Operator
-{
-    public Operator()
-    {
-        
-    }
-}
