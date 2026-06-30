@@ -1,0 +1,7 @@
+class Operator
+{
+    public Operator()
+    {
+        
+    }
+}
