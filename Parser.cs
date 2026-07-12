@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Security.AccessControl;
+using System.Security.Cryptography;
 
 class Parser
 {
@@ -16,101 +17,110 @@ class Parser
 
     public void Parse()
     {
-        char? c;
-        string remaining;
-      //  Loop op = new Loop(sequence);
+      //  Debug.WriteLine(Start());
+        Debug.WriteLine("Made it here." + currentToken.GetLexeme());
 
-        //(c, sequence) = op.ParseLoop();
+        if(Start())
+        {
+            Debug.WriteLine("YOU WIN!");
+        } else
+        {
+            if(currentToken.GetLexeme() == ']')
+            {
+                throw new  Exception("Syntax Error at position " + currentToken.GetPosition() + 
+                ": Unexpected token " + currentToken.GetLexeme());
+            }
+        }
+    }
+//
+    public bool Start()
+    {
+        if(Expression())
+        {
+            if(currentToken.GetTokenType() == TokenTypes.EOF)
+            {
+                return true;
+            }
+            Debug.WriteLine("HERE");
+        }
 
-    //    Debug.WriteLine(c + " " + sequence);
-        Expression();
-     //   Debug.WriteLine(c + " " + remaining);
+        return false;
     }
 
-  //  public (char?, string) Loop(string seq)
-   // {
-
-    //}
-
-   /* public (char?, string) Start(string seq)
+    public bool Expression()
     {
-        string remainder;
-        char? c;
+        Debug.WriteLine("Expression");
+        bool inExpression = true;
 
-        (c, remainder) = Expression(seq);    
-
-        if(Expression(seq).Item2 is not null)
+        while(inExpression)
         {
-            Debug.WriteLine("DONE");
+            inExpression = Term();
         }
-    } */
-    public char? Expression()
+
+        return true;
+    }
+    
+    public bool Term()
     {
-        char? c;
-        string remainder = "";
-        
-       /* if(Operator() is not null)
-        {
-            (c, remainder) = Operator(seq);
-        } 
-        else if(Loop(seq).Item1 is not null)
-        {
-            Debug.WriteLine("Loop");
-            (c, remainder) = Loop(seq);
-        }
+        Debug.WriteLine("TERM");
+        bool isTerm = Loop() || Operator();
 
-        if(Expression(remainder).Item1 is not null)
-        {
-            Debug.WriteLine("WOO");
-            return Expression(seq);
-        }
-*/
+        Debug.WriteLine(!isTerm && currentToken.GetLexeme() == ']');
 
-        if(Operator() is not null || Loop() is not null)
-        {
-            Debug.WriteLine("Expression -> Operator|Loop Expression");
-            Expression();
-        }
-
-        return null;
+        return isTerm;
     }
 
-    public char? Loop()
+    public bool Loop()
     {
         if(currentToken.GetLexeme() == '[')
         {
+            Debug.WriteLine("Loop Open" + currentToken);
+            int openLoopPosition = currentToken.GetPosition();
+
             Advance();
-            if(Expression() is not null)
+
+            if(Expression())
             {
                 if(currentToken.GetLexeme() == ']')
                 {
+                    Debug.WriteLine("Loop Close" + currentToken);
                     Advance();
-                    Debug.WriteLine("Loop -> [" + " Expression ]");
-                    return currentToken.GetLexeme();
+
+                    return true;
+                }
+                else
+                {
+                    throw new Exception("Syntax Error at position " + openLoopPosition + 
+                    ": Expected ']' ");
                 }
             }
         }
 
-        return null;
+        return false;
     }
 
-    public char? Operator()
+    public bool Operator()
     {
         char?[] TERMINALS = ['+', '-', '>', '<', '.', ',']; 
-        Token terminal = currentToken;
 
         if(TERMINALS.Contains(currentToken.GetLexeme()))
         {
+            Debug.WriteLine("operator " + currentToken + currentToken.GetPosition());
             Advance();
-            Debug.WriteLine("Operator -> " + terminal.GetLexeme());
-            return terminal.GetLexeme();
+            return true;
         }
 
-        return null;
+        return false;
     }
 
     private void Advance()
     {
-        currentToken = tokens[current++];
+        current++;
+        currentToken = tokens[current];
+    }
+
+    public void Match()
+    {
+        
     }
 }

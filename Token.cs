@@ -15,11 +15,13 @@ class Token
 {
     private TokenTypes type;
     private char? lexeme;
+    private int position;
 
-    public Token(TokenTypes type, char? lexeme)
+    public Token(TokenTypes type, char? lexeme, int position)
     {
         this.type = type;    
         this.lexeme = lexeme;
+        this.position = position;
     }
 
     public char? GetLexeme()
@@ -27,8 +29,17 @@ class Token
         return lexeme;    
     }
 
+    public TokenTypes GetTokenType()
+    {
+        return type;
+    } 
     public override string ToString()
     {
         return type + " " + lexeme;
+    }
+
+    public int GetPosition()
+    {
+        return position;
     }
 }

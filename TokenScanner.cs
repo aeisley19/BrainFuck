@@ -4,6 +4,7 @@ class TokenScanner
 {
     private string source;
     private int current = 0;
+    private int lexemeCount = 1;
     private List<Token> tokens = new List<Token>();
 
     public TokenScanner(string source)
@@ -62,7 +63,7 @@ class TokenScanner
 
     private void AddToken(TokenTypes type, char? lexeme)
     {
-        tokens.Add(new Token(type, lexeme));   
+        tokens.Add(new Token(type, lexeme, lexemeCount++));   
     }
 
     public List<Token> GetTokens()
